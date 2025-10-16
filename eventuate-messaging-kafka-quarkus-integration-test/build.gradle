@@ -11,6 +11,8 @@ dependencies {
     api project (':eventuate-messaging-kafka-quarkus-producer')
 
     testImplementation 'io.quarkus:quarkus-junit5'
+
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
 }
 
 test {
