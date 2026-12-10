@@ -8,7 +8,7 @@ import io.eventuate.messaging.kafka.consumer.OriginalTopicPartitionToSwimlaneMap
 import io.eventuate.messaging.kafka.consumer.TopicPartitionToSwimlaneMapping;
 import io.quarkus.arc.DefaultBean;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class MessageConsumerKafkaConfiguration {

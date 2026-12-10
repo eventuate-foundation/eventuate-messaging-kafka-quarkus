@@ -1,13 +1,13 @@
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex' version '2.3.0'
 }
 
 
 dependencies {
     api "io.eventuate.messaging.kafka:eventuate-messaging-kafka-basic-consumer:$eventuateMessagingKafkaVersion"
 
-    api "io.eventuate.common:eventuate-common-json-mapper:$eventuateCommonVersion"
+    api "io.eventuate.common.json:eventuate-common-json-mapper:$eventuateCommonJsonVersion"
 
     testImplementation 'io.quarkus:quarkus-junit5'
 

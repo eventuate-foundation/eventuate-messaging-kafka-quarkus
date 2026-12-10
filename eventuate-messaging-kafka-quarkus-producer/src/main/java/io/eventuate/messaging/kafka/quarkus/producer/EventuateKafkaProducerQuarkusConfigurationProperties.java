@@ -1,20 +1,21 @@
 package io.eventuate.messaging.kafka.quarkus.producer;
 
 import io.eventuate.common.json.mapper.JSonMapper;
-import io.quarkus.arc.config.ConfigProperties;
+import jakarta.inject.Singleton;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.util.Map;
 
-@ConfigProperties(prefix = "eventuate.local.kafka.producer")
+// Not a @ConfigMapping, which rejects the Spring-style properties, such as properties.value.serializer,
+// that eventuate-messaging-kafka-integration-test sets under the same prefix
+@Singleton
 public class EventuateKafkaProducerQuarkusConfigurationProperties {
-  private String properties = "{}";
+
+  @ConfigProperty(name = "eventuate.local.kafka.producer.properties", defaultValue = "{}")
+  String properties;
 
   public String getProperties() {
     return properties;
-  }
-
-  public void setProperties(String properties) {
-    this.properties = properties;
   }
 
   public Map<String, String> getPropertiesAsMap() {

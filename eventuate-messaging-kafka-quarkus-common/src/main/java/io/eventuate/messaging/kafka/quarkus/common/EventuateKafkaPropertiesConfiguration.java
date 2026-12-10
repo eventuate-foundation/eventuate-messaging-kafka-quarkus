@@ -3,7 +3,7 @@ package io.eventuate.messaging.kafka.quarkus.common;
 import io.eventuate.messaging.kafka.common.EventuateKafkaConfigurationProperties;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class EventuateKafkaPropertiesConfiguration {

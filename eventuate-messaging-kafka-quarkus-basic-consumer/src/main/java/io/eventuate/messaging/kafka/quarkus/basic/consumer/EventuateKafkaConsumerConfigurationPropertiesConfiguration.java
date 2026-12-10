@@ -2,7 +2,7 @@ package io.eventuate.messaging.kafka.quarkus.basic.consumer;
 
 import io.eventuate.messaging.kafka.basic.consumer.EventuateKafkaConsumerConfigurationProperties;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class EventuateKafkaConsumerConfigurationPropertiesConfiguration {

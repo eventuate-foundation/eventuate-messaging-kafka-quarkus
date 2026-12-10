@@ -1,41 +1,40 @@
 package io.eventuate.messaging.kafka.quarkus.basic.consumer;
 
 import io.eventuate.messaging.kafka.basic.consumer.BackPressureConfig;
-import io.quarkus.arc.config.ConfigProperties;
+import jakarta.inject.Singleton;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.util.Map;
 
 import static io.eventuate.common.json.mapper.JSonMapper.fromJson;
 
-@ConfigProperties(prefix = "eventuate.local.kafka.consumer")
+// Not a @ConfigMapping, which rejects the Spring-style properties, such as properties.key.serializer,
+// that eventuate-messaging-kafka-integration-test sets under the same prefix
+@Singleton
 public class EventuateKafkaConsumerQuarkusConfigurationProperties {
 
-  private BackPressureProperties backPressure = new BackPressureProperties();
-  private long pollTimeout = 100;
-  private String properties = "{}";
+  @ConfigProperty(name = "eventuate.local.kafka.consumer.back-pressure.low", defaultValue = "0")
+  int backPressureLow;
+
+  @ConfigProperty(name = "eventuate.local.kafka.consumer.back-pressure.high", defaultValue = "2147483647")
+  int backPressureHigh;
+
+  @ConfigProperty(name = "eventuate.local.kafka.consumer.poll-timeout", defaultValue = "100")
+  long pollTimeout;
+
+  @ConfigProperty(name = "eventuate.local.kafka.consumer.properties", defaultValue = "{}")
+  String properties;
 
   public BackPressureProperties getBackPressure() {
-    return backPressure;
-  }
-
-  public void setBackPressure(BackPressureProperties backPressure) {
-    this.backPressure = backPressure;
+    return new BackPressureProperties(backPressureLow, backPressureHigh);
   }
 
   public long getPollTimeout() {
     return pollTimeout;
   }
 
-  public void setPollTimeout(long pollTimeout) {
-    this.pollTimeout = pollTimeout;
-  }
-
   public String getProperties() {
     return properties;
-  }
-
-  public void setProperties(String properties) {
-    this.properties = properties;
   }
 
   public Map<String, String> getPropertiesAsMap() {
@@ -43,23 +42,20 @@ public class EventuateKafkaConsumerQuarkusConfigurationProperties {
   }
 
   public static class BackPressureProperties {
-    private int low = 0;
-    private int high = Integer.MAX_VALUE;
+    private final int low;
+    private final int high;
+
+    public BackPressureProperties(int low, int high) {
+      this.low = low;
+      this.high = high;
+    }
 
     public int getLow() {
       return low;
     }
 
-    public void setLow(int low) {
-      this.low = low;
-    }
-
     public int getHigh() {
       return high;
-    }
-
-    public void setHigh(int high) {
-      this.high = high;
     }
 
     public BackPressureConfig toBackPressureConfig() {
